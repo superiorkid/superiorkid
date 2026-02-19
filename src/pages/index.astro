@@ -53,7 +53,7 @@ const availability = profile?.availability as unknown as Availability;
 
 const skills = skillsEntries.items.map((skill) => skill.fields);
 const experiences = experienceEntries.items.map(
-  (experience) => experience.fields
+  (experience) => experience.fields,
 );
 const projects = projectEntries.items
   .map((projectField) => projectField.fields)
@@ -67,6 +67,8 @@ const products = productEntries.items
     ...product,
     description: marked(product.description as unknown as string) as string,
   }));
+
+console.log("products", products);
 ---
 
 <MainLayout>
@@ -80,8 +82,8 @@ const products = productEntries.items
     summary={documentToHtmlString(summary!)}
     about={documentToHtmlString(about!)}
   />
-  {experiences && <WorkExperience experiences={experiences} />}
-  {products && <ProductSection projects={products} showMoreButton />}
-  {projects && <ProjectSection projects={projects} showMoreButton />}
+  {experiences.length > 0 && <WorkExperience experiences={experiences} />}
+  {products.length > 0 && <ProductSection projects={products} showMoreButton />}
+  {projects.length > 0 && <ProjectSection projects={projects} showMoreButton />}
   <!-- <BlogSection /> -->
 </MainLayout>
